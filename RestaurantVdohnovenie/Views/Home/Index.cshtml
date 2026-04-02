@@ -1,0 +1,208 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="text-center">
+    <!-- Баннер -->
+    <div class="bg-primary text-white py-5 mb-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <div class="container">
+            <h1 class="display-3 fw-bold">Ресторан «Вдохновение»</h1>
+            <p class="lead">Итальянская кухня в самом сердце Калининграда</p>
+            <div class="mt-4">
+                <a href="/Booking/Create" class="btn btn-light btn-lg me-2">Забронировать столик →</a>
+                <a href="#about" class="btn btn-outline-light btn-lg">🍝 О ресторане</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Три преимущества -->
+        <div class="row mb-5">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow">
+                    <div class="card-body text-center">
+                        <i class="bi bi-star-fill text-warning" style="font-size: 48px;"></i>
+                        <h3 class="mt-3">Аутентичная кухня</h3>
+                        <p>Итальянские рецепты из свежих продуктов</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow">
+                    <div class="card-body text-center">
+                        <i class="bi bi-wine text-primary" style="font-size: 48px;"></i>
+                        <h3 class="mt-3">Богатая винная карта</h3>
+                        <p>Лучшие итальянские вина</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow">
+                    <div class="card-body text-center">
+                        <i class="bi bi-music-note text-success" style="font-size: 48px;"></i>
+                        <h3 class="mt-3">Живая музыка</h3>
+                        <p>Приятная атмосфера по вечерам</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Блок О ресторане (id="about") -->
+        <div id="about" class="row bg-light p-5 rounded-4 mb-5">
+            <div class="col-md-6">
+                <h2 class="text-primary"> Итальянская кухня</h2>
+                <p class="lead">Настоящая Италия в Калининграде</p>
+                <p>Ресторан «Вдохновение» специализируется на итальянской кухне. Паста, пицца, ризотто, морепродукты — мы готовим по традиционным рецептам, используя только свежие продукты. Наша пицца выпекается в дровяной печи, а пасту мы делаем вручную.</p>
+                <p>Шеф-повара регулярно проходят стажировки в Италии, чтобы привозить новые идеи и аутентичные рецепты.</p>
+                <a href="/Menu" class="btn btn-primary mt-3">Посмотреть меню →</a>
+            </div>
+            <div class="col-md-6">
+                <div class="bg-white p-4 rounded-4">
+                    <h3>Часы работы</h3>
+                    <ul class="list-unstyled">
+                        <li><strong>Понедельник - Пятница:</strong> 12:00 - 23:00</li>
+                        <li><strong>Суббота - Воскресенье:</strong> 12:00 - 00:00</li>
+                    </ul>
+                    <hr />
+                    <h3>Контакты</h3>
+                    <p>📍 г. Калининград, Ленинградский проспект, д. 1</p>
+                    <p>📞 +7 (999) 123-45-67</p>
+                    <p>✉️ info@vdohnovenie.ru</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Блок Достижения -->
+        <div class="row mb-5">
+            <div class="col-12 text-center mb-4">
+                <h2 class="text-primary">🏆 Наши достижения</h2>
+                <p class="lead">Нас ценят и рекомендуют</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-center p-3 shadow-sm">
+                    <i class="bi bi-trophy-fill text-warning" style="font-size: 36px;"></i>
+                    <h4 class="mt-2">2024</h4>
+                    <p>Лучший итальянский ресторан Калининграда</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-center p-3 shadow-sm">
+                    <i class="bi bi-award-fill text-primary" style="font-size: 36px;"></i>
+                    <h4 class="mt-2">2023</h4>
+                    <p>Победитель премии «Выбор гостей»</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-center p-3 shadow-sm">
+                    <i class="bi bi-egg-fried text-success" style="font-size: 36px;"></i>
+                    <h4 class="mt-2">2024</h4>
+                    <p>Лучшая пицца в городе</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-center p-3 shadow-sm">
+                    <i class="bi bi-people-fill text-info" style="font-size: 36px;"></i>
+                    <h4 class="mt-2">5000+</h4>
+                    <p>Довольных гостей за год</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Блок о шеф-поварах -->
+        <div class="row mb-5">
+            <div class="col-12 text-center mb-4">
+                <h2 class="text-primary">👨‍🍳 Наша команда</h2>
+                <p class="lead">Сердце ресторана «Вдохновение» — наши талантливые шеф-повара</p>
+            </div>
+
+            <!-- Шеф 1: Бренд-шеф -->
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow text-center p-3">
+                    <div class="text-center">
+                        <img src="/images/chef_main.jpg" alt="Бренд-шеф" class="rounded-circle shadow" style="width: 120px; height: 120px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/120?text=Шеф'">
+                    </div>
+                    <div class="mt-3">
+                        <h5>Михаил Андреев</h5>
+                        <span class="badge bg-primary mb-2">Бренд-шеф</span>
+                        <p class="small">15 лет опыта, стажировки во Франции и Италии</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Шеф 2: Шеф-повар горячего цеха -->
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow text-center p-3">
+                    <div class="text-center">
+                        <img src="/images/chef1.jpg" alt="Шеф-повар" class="rounded-circle shadow" style="width: 120px; height: 120px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/120?text=Шеф'">
+                    </div>
+                    <div class="mt-3">
+                        <h5>Алексей Соколов</h5>
+                        <span class="badge bg-primary mb-2">Шеф горячего цеха</span>
+                        <p class="small">Европейская и итальянская кухня</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Шеф 3: Шеф-повар холодного цеха + кондитер -->
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow text-center p-3">
+                    <div class="text-center">
+                        <img src="/images/chef2.jpg" alt="Шеф-повар" class="rounded-circle shadow" style="width: 120px; height: 120px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/120?text=Шеф'">
+                    </div>
+                    <div class="mt-3">
+                        <h5>Дмитрий Волков</h5>
+                        <span class="badge bg-primary mb-2">Шеф-повар и кондитер</span>
+                        <p class="small">Универсал: основные блюда и десерты</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Шеф 4: Шеф-кондитер -->
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow text-center p-3">
+                    <div class="text-center">
+                        <img src="/images/chef_pastry.jpg" alt="Шеф-кондитер" class="rounded-circle shadow" style="width: 120px; height: 120px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/120?text=Кондитер'">
+                    </div>
+                    <div class="mt-3">
+                        <h5>Андрей Ковалёв</h5>
+                        <span class="badge bg-primary mb-2">Шеф-кондитер</span>
+                        <p class="small">Мастер десертов, победитель конкурсов</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Дополнительный блок: почему стоит посетить -->
+        <div class="row text-center mt-4">
+            <div class="col-12">
+                <div class="bg-white p-4 rounded-4 shadow-sm">
+                    <h3>Почему выбирают «Вдохновение»?</h3>
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <i class="bi bi-egg-fried text-primary" style="font-size: 32px;"></i>
+                            <p class="mt-2">Аутентичная итальянская кухня</p>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="bi bi-calendar-heart text-primary" style="font-size: 32px;"></i>
+                            <p class="mt-2">Уютная атмосфера</p>
+                        </div>
+                        <div class="col-md-4">
+                            <i class="bi bi-cup-straw text-primary" style="font-size: 32px;"></i>
+                            <p class="mt-2">Идеальный сервис</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Плавная прокрутка к блоку #about -->
+<script>
+    document.querySelector('a[href="#about"]').addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector('#about').scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+</script>

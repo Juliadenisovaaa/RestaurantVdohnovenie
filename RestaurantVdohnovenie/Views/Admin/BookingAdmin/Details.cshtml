@@ -1,0 +1,57 @@
+﻿@model RestaurantVdohnovenie.Models.Booking
+
+@{
+    ViewData["Title"] = "Детали бронирования";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0">Детали бронирования</h2>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Имя гостя</dt>
+                <dd class="col-sm-9">@Model.UserName</dd>
+
+                <dt class="col-sm-3">Телефон</dt>
+                <dd class="col-sm-9">@Model.Phone</dd>
+
+                <dt class="col-sm-3">Дата</dt>
+                <dd class="col-sm-9">@Model.Date.ToString("dd.MM.yyyy")</dd>
+
+                <dt class="col-sm-3">Время</dt>
+                <dd class="col-sm-9">@Model.Time</dd>
+
+                <dt class="col-sm-3">Количество гостей</dt>
+                <dd class="col-sm-9">@Model.GuestsCount</dd>
+
+                <dt class="col-sm-3">Статус</dt>
+                <dd class="col-sm-9">
+                    @if (Model.Status == "Confirmed")
+                    {
+                        <span class="badge bg-success">Подтверждено</span>
+                    }
+                    else if (Model.Status == "Canceled")
+                    {
+                        <span class="badge bg-danger">Отменено</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning">Ожидает подтверждения</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Комментарий</dt>
+                <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.Comment) ? "—" : Model.Comment)</dd>
+
+                <dt class="col-sm-3">Дата заявки</dt>
+                <dd class="col-sm-9">@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</dd>
+            </dl>
+
+            <div class="mt-4">
+                <a asp-action="Index" class="btn btn-secondary">← Назад к списку</a>
+            </div>
+        </div>
+    </div>
+</div>

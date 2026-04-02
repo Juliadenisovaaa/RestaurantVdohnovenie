@@ -1,0 +1,68 @@
+﻿@model RestaurantVdohnovenie.Models.Review
+
+@{
+    ViewData["Title"] = "Детали отзыва";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0">⭐ Детали отзыва</h2>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-2">Автор</dt>
+                <dd class="col-sm-10">@Model.AuthorName</dd>
+
+                <dt class="col-sm-2">Оценка</dt>
+                <dd class="col-sm-10">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        if (i <= Model.Rating)
+                        {
+                            <i class="bi bi-star-fill text-warning"></i>
+                        }
+                        else
+                        {
+                            <i class="bi bi-star text-muted"></i>
+                        }
+                    }
+                </dd>
+
+                <dt class="col-sm-2">Дата</dt>
+                <dd class="col-sm-10">@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</dd>
+
+                <dt class="col-sm-2">Статус</dt>
+                <dd class="col-sm-10">
+                    @if (Model.IsApproved)
+                    {
+                        <span class="badge bg-success">Опубликован</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning">На модерации</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-2">Отзыв</dt>
+                <dd class="col-sm-10">
+                    <div class="border rounded p-3 bg-light">
+                        @Model.Text
+                    </div>
+                </dd>
+            </dl>
+
+            <div class="mt-4">
+                <a asp-action="Index" class="btn btn-secondary">← Назад к списку</a>
+
+                @if (!Model.IsApproved)
+                {
+                    <form asp-action="Approve" asp-route-id="@Model.Id" method="post" class="d-inline ms-2">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-success">✅ Одобрить</button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

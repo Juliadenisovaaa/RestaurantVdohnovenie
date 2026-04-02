@@ -1,0 +1,88 @@
+﻿@model IEnumerable<RestaurantVdohnovenie.Models.Review>
+
+@{
+    ViewData["Title"] = "Отзывы";
+}
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Отзывы наших гостей</h1>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-5 mb-4">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Оставить отзыв</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Ваше имя</label>
+                            <input name="AuthorName" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Оценка</label>
+                            <select name="Rating" class="form-select">
+                                <option value="5">★★★★★ (Отлично)</option>
+                                <option value="4">★★★★☆ (Хорошо)</option>
+                                <option value="3">★★★☆☆ (Нормально)</option>
+                                <option value="2">★★☆☆☆ (Плохо)</option>
+                                <option value="1">★☆☆☆☆ (Ужасно)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Ваш отзыв</label>
+                            <textarea name="Text" class="form-control" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Отправить отзыв</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info text-center">
+                    <i class="bi bi-chat-dots" style="font-size: 48px;"></i>
+                    <p class="mt-2">Пока нет отзывов. Будьте первым!</p>
+                </div>
+            }
+            else
+            {
+                @foreach (var review in Model)
+                {
+                    <div class="card mb-3 shadow">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="mb-0">@review.AuthorName</h5>
+                                <span class="text-warning">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        if (i <= review.Rating)
+                                        {
+                                            <i class="bi bi-star-fill"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="bi bi-star"></i>
+                                        }
+                                    }
+                                </span>
+                            </div>
+                            <p class="card-text">@review.Text</p>
+                            <small class="text-muted">@review.CreatedAt.ToString("dd.MM.yyyy")</small>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>

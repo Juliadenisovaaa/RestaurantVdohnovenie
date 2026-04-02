@@ -1,0 +1,84 @@
+﻿@model List<RestaurantVdohnovenie.Models.Dish>
+
+@{
+    ViewData["Title"] = "Меню";
+}
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Наше меню</h1>
+
+    <!-- Фильтр по категориям -->
+    <div class="row mb-4">
+        <div class="col-md-4 mx-auto">
+            <label class="form-label fw-bold">Фильтр по категориям:</label>
+            <select id="categoryFilter" class="form-select">
+                <option value="">Все блюда</option>
+                @foreach (var cat in ViewBag.Categories)
+                {
+                    <option value="@cat">@cat</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <!-- Список блюд -->
+    <div class="row">
+        @if (Model.Count == 0)
+        {
+            <div class="col-12 text-center">
+                <p class="text-muted">Блюда пока не добавлены.</p>
+            </div>
+        }
+        else
+        {
+            @foreach (var dish in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        @if (!string.IsNullOrEmpty(dish.ImagePath))
+                        {
+                            <img src="@dish.ImagePath" class="card-img-top" alt="@dish.Name" style="height: 200px; object-fit: cover;">
+                        }
+                        else
+                        {
+                            <div class="bg-light text-center py-5" style="height: 200px;">
+                                <span class="text-muted">Нет фото</span>
+                            </div>
+                        }
+                        <div class="card-body">
+                            <h5 class="card-title">@dish.Name</h5>
+                            <p class="card-text text-muted">@(dish.Description ?? "Без описания")</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-primary">@dish.Price.ToString("C")</span>
+                                <span class="badge bg-secondary">@dish.Category</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Получаем параметр category из URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const currentCategory = urlParams.get('category');
+
+        // Если есть выбранная категория, устанавливаем ее в select
+        if (currentCategory) {
+            document.getElementById('categoryFilter').value = currentCategory;
+        }
+
+        // При изменении select перенаправляем на нужную категорию
+        document.getElementById('categoryFilter').addEventListener('change', function() {
+            const category = this.value;
+            if (category) {
+                window.location.href = '/Menu?category=' + encodeURIComponent(category);
+            } else {
+                window.location.href = '/Menu';
+            }
+        });
+    </script>
+}

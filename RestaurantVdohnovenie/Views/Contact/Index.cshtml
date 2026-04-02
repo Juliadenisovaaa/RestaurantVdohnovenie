@@ -1,0 +1,106 @@
+﻿@model RestaurantVdohnovenie.Models.ContactMessage
+
+@{
+    ViewData["Title"] = "Контакты";
+}
+
+<div class="container mt-4">
+    <h1 class="text-center mb-5">Контакты</h1>
+
+    <div class="row">
+        <!-- Информация о ресторане -->
+        <div class="col-md-5 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-body">
+                    <h3 class="card-title text-primary">Ресторан «Вдохновение»</h3>
+
+                    <div class="mt-4">
+                        <h5><i class="bi bi-geo-alt"></i> Адрес</h5>
+                        <p>📍 г. Калининград, Ленинградский проспект, д. 1</p>
+                    </div>
+
+                    <div class="mt-4">
+                        <h5><i class="bi bi-telephone"></i> Телефон</h5>
+                        <p>+7 (999) 123-45-67</p>
+                    </div>
+
+                    <div class="mt-4">
+                        <h5><i class="bi bi-envelope"></i> Email</h5>
+                        <p>info@vdohnovenie.ru</p>
+                    </div>
+
+                    <div class="mt-4">
+                        <h5><i class="bi bi-clock"></i> Часы работы</h5>
+                        <p>Ежедневно: 12:00 - 23:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Форма обратной связи -->
+        <div class="col-md-7 mb-4">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Напишите нам</h3>
+                </div>
+                <div class="card-body">
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="bi bi-check-circle-fill"></i> @TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill"></i> @TempData["Error"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <form asp-action="Send" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-bold">Ваше имя *</label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-bold">Email *</label>
+                            <input asp-for="Email" class="form-control" type="email" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                            <small class="text-muted">На этот адрес мы отправим ответ</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Message" class="form-label fw-bold">Сообщение *</label>
+                            <textarea asp-for="Message" class="form-control" rows="5"></textarea>
+                            <span asp-validation-for="Message" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">📩 Отправить сообщение</button>
+                        </div>
+                    </form>
+
+                    <hr />
+                    <p class="text-muted text-center mb-0">
+                        <i class="bi bi-info-circle"></i> Мы отвечаем на все сообщения в течение 24 часов
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* @section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+} *@

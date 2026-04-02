@@ -1,0 +1,75 @@
+﻿@model IEnumerable<RestaurantVdohnovenie.Models.ContactMessage>
+
+@{
+    ViewData["Title"] = "Сообщения от посетителей";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">📬 Сообщения от посетителей</h1>
+
+    <div class="card shadow">
+        <div class="card-body">
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info text-center">
+                    <i class="bi bi-inbox" style="font-size: 48px;"></i>
+                    <p class="mt-2 mb-0">Пока нет сообщений</p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Статус</th>
+                                <th>Отправитель</th>
+                                <th>Email</th>
+                                <th>Сообщение</th>
+                                <th>Дата</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr class="@(item.IsRead ? "" : "table-warning")">
+                                    <td>
+                                        @if (!item.IsRead)
+                                        {
+                                            <span class="badge bg-warning">Новое</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Прочитано</span>
+                                        }
+                                    </td>
+                                    <td>@item.Name</td>
+                                    <td>@item.Email</td>
+                                    <td style="max-width: 300px; word-wrap: break-word;">
+                                        @if (item.Message.Length > 80)
+                                        {
+                                            @item.Message.Substring(0, 80) <span>...</span>
+                                        }
+                                        else
+                                        {
+                                            @item.Message
+                                        }
+                                    </td>
+                                    <td>@item.SentAt.ToString("dd.MM.yyyy HH:mm")</td>
+                                    <td>
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">👁️ Подробнее</a>
+                                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Удалить сообщение?')">🗑️</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
